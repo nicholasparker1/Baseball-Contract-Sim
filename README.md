@@ -15,7 +15,7 @@ This is an estimate built on rough assumptions, not an official valuation. See "
 
 ## Screenshot
 
-![alt text](image.png)
+<img width="762" height="492" alt="image" src="https://github.com/user-attachments/assets/7aff89f2-10bd-4d14-95cb-32871eda1340" />
 
 ## How to run it
 
