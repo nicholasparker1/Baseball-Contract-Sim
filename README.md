@@ -19,6 +19,8 @@ This is an estimate built on rough assumptions, not an official valuation. See "
 
 ## How to run it
 
+You need a JDK (Java Development Kit), version 8 or newer. Check with javac -version. If it isn't installed, download one from https://adoptium.net, then close and reopen your terminal.
+
 1. Download or clone this repository, and open a terminal in its folder.
 2. Compile: `javac Contracts.java`
 3. Run: `java Contracts`
