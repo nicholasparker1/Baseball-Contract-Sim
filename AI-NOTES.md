@@ -2,12 +2,12 @@
 
 ## Tools I used
 
-I used Claude to help me with my code. Claude ehlped me by giving me hints, explanations, and test values. I never asked Claude for the full code only hints that could helpme. Claude also chose and explained the stat formulas and starting constants. I changed several constants and added a hitter/pitcher choice. It never ran my code (it could not compile Java in its environment), so every result was checked by me running the program.
+I used Claude to help me with my code. Claude helped me by giving me hints, explanations, and test values. I never asked Claude for the full code, only hints that could help me. Claude also chose and explained the stat formulas and starting constants. I changed several constants and added a hitter/pitcher choice. It never ran my code (it could not compile Java in its environment), so every result was checked by me running the program.
 
 
 ## What it got right
 
-- It broke the project into small steps with test values I could check by hand, for example a 130 wRC+ over 650 PA should give about 4.4 WAR. 
+- It broke the project into small steps with test values I could check by hand; for example a 130 wRC+ over 650 PA should give about 4.4 WAR. 
 - It warned me about integer division (`100` versus `100.0`) before I wrote the hitter formula.
 - It found several bugs in code I pasted: a `printf` format of `%.1M`, a variable declared inside the loop that never accumulated, and a total with no starting value.
 - It explained concepts I didn't know
@@ -16,7 +16,7 @@ I used Claude to help me with my code. Claude ehlped me by giving me hints, expl
 
 ### Failure 1: the aging decline double-counted for older players
 
-- **What I asked for:** A contract predicter based of stats from a season, with a decline after age 30.
+- **What I asked for:** A contract predictor based of stats from a season, with a decline after age 30.
 - **What it gave me:** A loop that counted years of decline as the player's age that year minus 30, no matter how old he already was. It was only tested on a 27-year-old, so it looked right.
 - **Why it was wrong:** A player's starting WAR already reflects his current age, so the code double-counted decline for anyone over 30. I entered Matthew Boyd (age 35, estimated WAR 1.51) and year 1 came out at -1.5 WAR, and the salary floor hid it by showing $0.78M, though he really got about 13 million. Seiya Suzuki (age 31, 4.55 WAR) dropped to 3.6 in year 1, a full 1.0 too low.
 - **How I figured out it was wrong:** I ran real players instead of the test case, and the projected WAR in year 1 fell far below the starting WAR. I noticed the mismatch, and Claude found the cause after I pasted the output.
